@@ -1,0 +1,114 @@
+Nyocha Verify — Commercial Software License
+Copyright (c) 2026 Nyocha. All rights reserved.
+
+SPDX-License-Identifier: LicenseRef-Nyocha-Commercial
+
+================================================================================
+SUMMARY (not a substitute for the terms below)
+
+  This is proprietary, commercially licensed software. Using it in an
+  application requires a valid license issued by Nyocha. Evaluation and
+  development are permitted free of charge under the Sandbox terms.
+
+  You MAY: evaluate, develop and test; integrate into your application once
+  licensed; inspect the source provided to you.
+
+  You MAY NOT: redistribute the SDK itself, sublicense it, remove the
+  licensing or watermark mechanisms, or use it in production without a
+  valid license.
+================================================================================
+
+1. DEFINITIONS
+
+   "Software" means the Nyocha Verify SDK, including the engine, platform
+   bindings, model artifacts, and accompanying documentation.
+   "Licensee" means the entity that has accepted these terms.
+   "Application" means Licensee's own software incorporating the Software.
+   "License Key" means a lease token issued by Nyocha authorizing use.
+
+2. GRANT OF LICENSE
+
+   Subject to these terms and to payment of applicable fees, Nyocha grants
+   Licensee a non-exclusive, non-transferable, worldwide right to:
+
+   (a) incorporate the Software into the Application;
+   (b) distribute the Software solely as an integrated, non-separable part
+       of the Application;
+   (c) make copies as reasonably necessary for backup and deployment.
+
+3. SANDBOX USE
+
+   Evaluation, development and testing are permitted at no charge, subject to
+   the limits of the Sandbox tier, including the usage cap and the mandatory
+   on-screen watermark. Sandbox licenses may not be used in production.
+
+4. RESTRICTIONS
+
+   Licensee shall not:
+   (a) distribute, sell, lease, or sublicense the Software other than as an
+       integrated part of the Application;
+   (b) reverse engineer, decompile, or disassemble the Software, except to
+       the extent such restriction is prohibited by applicable law;
+   (c) remove, disable, or circumvent any license verification, usage
+       metering, or watermark mechanism;
+   (d) use the Software to develop a competing liveness or presentation-attack
+       detection product;
+   (e) remove or alter any copyright, trademark, or attribution notice;
+   (f) use the Software in production without a valid, current License Key.
+
+5. THIRD-PARTY COMPONENTS
+
+   The Software includes third-party components under their own licenses,
+   inventoried in docs/60-ops/third-party-licenses.md. Those licenses govern
+   those components, and Licensee must comply with their attribution
+   obligations. Attribution text is provided with the Software.
+
+6. MODEL ARTIFACTS
+
+   Trained model weights are proprietary to Nyocha and licensed, not sold.
+   They may not be extracted, redistributed, or used apart from the Software.
+
+7. DATA AND PRIVACY
+
+   The Software performs verification entirely on the end user's device. Nyocha
+   does not receive camera frames, facial images, biometric templates, or other
+   personal data through the Software. Licensee is the controller of any data it
+   chooses to collect through the Application, including any best-frame images,
+   and is solely responsible for its lawful processing.
+
+8. WARRANTY DISCLAIMER
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+   WITHOUT LIMITING THE FOREGOING: NO PRESENTATION-ATTACK DETECTION SYSTEM IS
+   INFALLIBLE. NYOCHA DOES NOT WARRANT THAT THE SOFTWARE WILL DETECT ALL
+   ATTACKS OR THAT IT WILL NOT REJECT LEGITIMATE USERS. PUBLISHED ACCURACY
+   FIGURES DESCRIBE MEASURED PERFORMANCE ON SPECIFIED TEST CORPORA UNDER
+   SPECIFIED CONFIGURATIONS AND ARE NOT GUARANTEES. LICENSEE IS RESPONSIBLE FOR
+   DETERMINING WHETHER THE SOFTWARE IS SUITABLE FOR ITS INTENDED USE AND FOR
+   IMPLEMENTING APPROPRIATE ADDITIONAL CONTROLS.
+
+9. LIMITATION OF LIABILITY
+
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, NYOCHA SHALL NOT BE LIABLE FOR ANY
+   INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES, OR FOR
+   LOST PROFITS, REVENUE, DATA, OR FRAUD LOSSES, ARISING FROM OR RELATED TO THE
+   SOFTWARE. NYOCHA'S TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE FEES PAID
+   BY LICENSEE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM.
+
+10. TERM AND TERMINATION
+
+    This license is effective until terminated. It terminates automatically if
+    Licensee breaches any term. On termination, Licensee shall cease use and
+    distribution of the Software. Sections 4, 5, 6, 8, 9 and 11 survive.
+
+11. GENERAL
+
+    This license is governed by the laws of the Federal Republic of Nigeria,
+    without regard to conflict-of-law principles. If any provision is held
+    unenforceable, the remainder stays in effect. Enterprise agreements executed
+    between the parties supersede this license to the extent of any conflict.
+
+For licensing enquiries: licensing@nyocha.com

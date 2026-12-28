@@ -1,0 +1,121 @@
+7767517
+119 140
+Input input 0 1 input_1 0=192 1=192 2=3
+Convolution conv_2d_2 1 1 input_1 conv2d_1 0=16 1=3 3=2 4=-233 5=1 6=432 11=3 13=2
+PReLU prelu_4 1 1 conv2d_1 p_re_lu_1 0=16
+Split splitncnn_p_re_lu_1 1 2 p_re_lu_1 p_re_lu_1_splitncnn_0 p_re_lu_1_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_7 1 1 p_re_lu_1_splitncnn_0 depthwise_conv2d_1 0=16 1=3 3=1 4=-233 5=1 6=144 7=16 11=3 13=1
+Convolution conv_2d_10 1 1 depthwise_conv2d_1 conv2d_2 0=16 1=1 3=1 4=0 5=1 6=256 11=1 13=1
+BinaryOp add_11 2 1 p_re_lu_1_splitncnn_1 conv2d_2 add_1 0=0
+PReLU prelu_13 1 1 add_1 p_re_lu_2 0=16
+Split splitncnn_p_re_lu_2 1 2 p_re_lu_2 p_re_lu_2_splitncnn_0 p_re_lu_2_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_16 1 1 p_re_lu_2_splitncnn_0 depthwise_conv2d_2 0=16 1=3 3=1 4=-233 5=1 6=144 7=16 11=3 13=1
+Convolution conv_2d_19 1 1 depthwise_conv2d_2 conv2d_3 0=16 1=1 3=1 4=0 5=1 6=256 11=1 13=1
+BinaryOp add_20 2 1 p_re_lu_2_splitncnn_1 conv2d_3 add_2 0=0
+PReLU prelu_22 1 1 add_2 p_re_lu_3 0=16
+Split splitncnn_p_re_lu_3 1 2 p_re_lu_3 p_re_lu_3_splitncnn_0 p_re_lu_3_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_25 1 1 p_re_lu_3_splitncnn_0 depthwise_conv2d_3 0=16 1=3 3=2 4=-233 5=1 6=144 7=16 11=3 13=2
+Pooling max_pool_2d_26 1 1 p_re_lu_3_splitncnn_1 max_pooling2d_1 0=0 1=2 2=2 3=0 11=2 12=2
+Convolution conv_2d_29 1 1 depthwise_conv2d_3 conv2d_4 0=32 1=1 3=1 4=0 5=1 6=512 11=1 13=1
+Padding pad_30 1 1 max_pooling2d_1 channel_padding_1 0=0 1=0 2=0 3=0 4=0 5=0 7=0 8=16
+BinaryOp add_31 2 1 channel_padding_1 conv2d_4 add_3 0=0
+PReLU prelu_33 1 1 add_3 p_re_lu_4 0=32
+Split splitncnn_p_re_lu_4 1 2 p_re_lu_4 p_re_lu_4_splitncnn_0 p_re_lu_4_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_36 1 1 p_re_lu_4_splitncnn_0 depthwise_conv2d_4 0=32 1=3 3=1 4=-233 5=1 6=288 7=32 11=3 13=1
+Convolution conv_2d_39 1 1 depthwise_conv2d_4 conv2d_5 0=32 1=1 3=1 4=0 5=1 6=1024 11=1 13=1
+BinaryOp add_40 2 1 p_re_lu_4_splitncnn_1 conv2d_5 add_4 0=0
+PReLU prelu_42 1 1 add_4 p_re_lu_5 0=32
+Split splitncnn_p_re_lu_5 1 2 p_re_lu_5 p_re_lu_5_splitncnn_0 p_re_lu_5_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_45 1 1 p_re_lu_5_splitncnn_0 depthwise_conv2d_5 0=32 1=3 3=1 4=-233 5=1 6=288 7=32 11=3 13=1
+Convolution conv_2d_48 1 1 depthwise_conv2d_5 conv2d_6 0=32 1=1 3=1 4=0 5=1 6=1024 11=1 13=1
+BinaryOp add_49 2 1 p_re_lu_5_splitncnn_1 conv2d_6 add_5 0=0
+PReLU prelu_51 1 1 add_5 p_re_lu_6 0=32
+Split splitncnn_p_re_lu_6 1 2 p_re_lu_6 p_re_lu_6_splitncnn_0 p_re_lu_6_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_54 1 1 p_re_lu_6_splitncnn_0 depthwise_conv2d_6 0=32 1=3 3=2 4=-233 5=1 6=288 7=32 11=3 13=2
+Pooling max_pool_2d_55 1 1 p_re_lu_6_splitncnn_1 max_pooling2d_2 0=0 1=2 2=2 3=0 11=2 12=2
+Convolution conv_2d_58 1 1 depthwise_conv2d_6 conv2d_7 0=64 1=1 3=1 4=0 5=1 6=2048 11=1 13=1
+Padding pad_59 1 1 max_pooling2d_2 channel_padding_2 0=0 1=0 2=0 3=0 4=0 5=0 7=0 8=32
+BinaryOp add_60 2 1 channel_padding_2 conv2d_7 add_6 0=0
+PReLU prelu_62 1 1 add_6 p_re_lu_7 0=64
+Split splitncnn_p_re_lu_7 1 2 p_re_lu_7 p_re_lu_7_splitncnn_0 p_re_lu_7_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_65 1 1 p_re_lu_7_splitncnn_0 depthwise_conv2d_7 0=64 1=3 3=1 4=-233 5=1 6=576 7=64 11=3 13=1
+Convolution conv_2d_68 1 1 depthwise_conv2d_7 conv2d_8 0=64 1=1 3=1 4=0 5=1 6=4096 11=1 13=1
+BinaryOp add_69 2 1 p_re_lu_7_splitncnn_1 conv2d_8 add_7 0=0
+PReLU prelu_71 1 1 add_7 p_re_lu_8 0=64
+Split splitncnn_p_re_lu_8 1 2 p_re_lu_8 p_re_lu_8_splitncnn_0 p_re_lu_8_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_74 1 1 p_re_lu_8_splitncnn_0 depthwise_conv2d_8 0=64 1=3 3=1 4=-233 5=1 6=576 7=64 11=3 13=1
+Convolution conv_2d_77 1 1 depthwise_conv2d_8 conv2d_9 0=64 1=1 3=1 4=0 5=1 6=4096 11=1 13=1
+BinaryOp add_78 2 1 p_re_lu_8_splitncnn_1 conv2d_9 add_8 0=0
+PReLU prelu_80 1 1 add_8 p_re_lu_9 0=64
+Split splitncnn_p_re_lu_9 1 2 p_re_lu_9 p_re_lu_9_splitncnn_0 p_re_lu_9_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_83 1 1 p_re_lu_9_splitncnn_0 depthwise_conv2d_9 0=64 1=3 3=2 4=-233 5=1 6=576 7=64 11=3 13=2
+Pooling max_pool_2d_84 1 1 p_re_lu_9_splitncnn_1 max_pooling2d_3 0=0 1=2 2=2 3=0 11=2 12=2
+Convolution conv_2d_87 1 1 depthwise_conv2d_9 conv2d_10 0=128 1=1 3=1 4=0 5=1 6=8192 11=1 13=1
+Padding pad_88 1 1 max_pooling2d_3 channel_padding_3 0=0 1=0 2=0 3=0 4=0 5=0 7=0 8=64
+BinaryOp add_89 2 1 channel_padding_3 conv2d_10 add_9 0=0
+PReLU prelu_91 1 1 add_9 p_re_lu_10 0=128
+Split splitncnn_p_re_lu_10 1 2 p_re_lu_10 p_re_lu_10_splitncnn_0 p_re_lu_10_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_94 1 1 p_re_lu_10_splitncnn_0 depthwise_conv2d_10 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_97 1 1 depthwise_conv2d_10 conv2d_11 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+BinaryOp add_98 2 1 p_re_lu_10_splitncnn_1 conv2d_11 add_10 0=0
+PReLU prelu_100 1 1 add_10 p_re_lu_11 0=128
+Split splitncnn_p_re_lu_11 1 2 p_re_lu_11 p_re_lu_11_splitncnn_0 p_re_lu_11_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_103 1 1 p_re_lu_11_splitncnn_0 depthwise_conv2d_11 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_106 1 1 depthwise_conv2d_11 conv2d_12 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+BinaryOp add_107 2 1 p_re_lu_11_splitncnn_1 conv2d_12 add_11 0=0
+PReLU prelu_109 1 1 add_11 p_re_lu_12 0=128
+Split splitncnn_p_re_lu_12 1 2 p_re_lu_12 p_re_lu_12_splitncnn_0 p_re_lu_12_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_112 1 1 p_re_lu_12_splitncnn_0 depthwise_conv2d_12 0=128 1=3 3=2 4=-233 5=1 6=1152 7=128 11=3 13=2
+Convolution conv_2d_115 1 1 depthwise_conv2d_12 conv2d_13 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+Pooling max_pool_2d_116 1 1 p_re_lu_12_splitncnn_1 max_pooling2d_4 0=0 1=2 2=2 3=0 11=2 12=2
+BinaryOp add_117 2 1 max_pooling2d_4 conv2d_13 add_12 0=0
+PReLU prelu_119 1 1 add_12 p_re_lu_13 0=128
+Split splitncnn_p_re_lu_13 1 2 p_re_lu_13 p_re_lu_13_splitncnn_0 p_re_lu_13_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_122 1 1 p_re_lu_13_splitncnn_0 depthwise_conv2d_13 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_125 1 1 depthwise_conv2d_13 conv2d_14 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+BinaryOp add_126 2 1 p_re_lu_13_splitncnn_1 conv2d_14 add_13 0=0
+PReLU prelu_128 1 1 add_13 p_re_lu_14 0=128
+Split splitncnn_p_re_lu_14 1 2 p_re_lu_14 p_re_lu_14_splitncnn_0 p_re_lu_14_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_131 1 1 p_re_lu_14_splitncnn_0 depthwise_conv2d_14 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_134 1 1 depthwise_conv2d_14 conv2d_15 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+BinaryOp add_135 2 1 p_re_lu_14_splitncnn_1 conv2d_15 add_14 0=0
+PReLU prelu_137 1 1 add_14 p_re_lu_15 0=128
+Split splitncnn_p_re_lu_15 1 4 p_re_lu_15 p_re_lu_15_splitncnn_0 p_re_lu_15_splitncnn_1 p_re_lu_15_splitncnn_2 p_re_lu_15_splitncnn_3
+ConvolutionDepthWise depthwise_conv_2d_140 1 1 p_re_lu_15_splitncnn_0 depthwise_conv2d_15 0=128 1=3 3=2 4=-233 5=1 6=1152 7=128 11=3 13=2
+Convolution conv_2d_143 1 1 depthwise_conv2d_15 conv2d_16 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+Pooling max_pool_2d_144 1 1 p_re_lu_15_splitncnn_1 max_pooling2d_5 0=0 1=2 2=2 3=0 11=2 12=2
+BinaryOp add_145 2 1 max_pooling2d_5 conv2d_16 add_15 0=0
+PReLU prelu_147 1 1 add_15 p_re_lu_16 0=128
+Split splitncnn_p_re_lu_16 1 2 p_re_lu_16 p_re_lu_16_splitncnn_0 p_re_lu_16_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_150 1 1 p_re_lu_16_splitncnn_0 depthwise_conv2d_16 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_153 1 1 depthwise_conv2d_16 conv2d_17 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+BinaryOp add_154 2 1 p_re_lu_16_splitncnn_1 conv2d_17 add_16 0=0
+PReLU prelu_156 1 1 add_16 p_re_lu_17 0=128
+Split splitncnn_p_re_lu_17 1 2 p_re_lu_17 p_re_lu_17_splitncnn_0 p_re_lu_17_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_159 1 1 p_re_lu_15_splitncnn_2 depthwise_conv2d_23 0=128 1=3 3=2 4=-233 5=1 6=1152 7=128 11=3 13=2
+ConvolutionDepthWise depthwise_conv_2d_162 1 1 p_re_lu_17_splitncnn_0 depthwise_conv2d_17 0=128 1=3 3=1 4=-233 5=1 6=1152 7=128 11=3 13=1
+Convolution conv_2d_165 1 1 depthwise_conv2d_23 conv2d_28 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+Convolution conv_2d_168 1 1 depthwise_conv2d_17 conv2d_18 0=128 1=1 3=1 4=0 5=1 6=16384 11=1 13=1
+Pooling max_pool_2d_169 1 1 p_re_lu_15_splitncnn_3 max_pooling2d_7 0=0 1=2 2=2 3=0 11=2 12=2
+BinaryOp add_170 2 1 max_pooling2d_7 conv2d_28 add_23 0=0
+BinaryOp add_171 2 1 p_re_lu_17_splitncnn_1 conv2d_18 add_17 0=0
+PReLU prelu_173 1 1 add_23 p_re_lu_26 0=128
+PReLU prelu_175 1 1 add_17 p_re_lu_18 0=128
+Convolution conv_2d_178 1 1 p_re_lu_26 conv2d_29 0=32 1=1 3=1 4=0 5=1 6=4096 11=1 13=1
+Convolution conv_2d_181 1 1 p_re_lu_18 conv2d_19 0=32 1=1 3=1 4=0 5=1 6=4096 11=1 13=1
+PReLU prelu_183 1 1 conv2d_29 p_re_lu_27 0=32
+Split splitncnn_p_re_lu_27 1 2 p_re_lu_27 p_re_lu_27_splitncnn_0 p_re_lu_27_splitncnn_1
+PReLU prelu_185 1 1 conv2d_19 p_re_lu_19 0=32
+Split splitncnn_p_re_lu_19 1 2 p_re_lu_19 p_re_lu_19_splitncnn_0 p_re_lu_19_splitncnn_1
+ConvolutionDepthWise depthwise_conv_2d_188 1 1 p_re_lu_27_splitncnn_0 depthwise_conv2d_24 0=32 1=3 3=1 4=-233 5=1 6=288 7=32 11=3 13=1
+ConvolutionDepthWise depthwise_conv_2d_191 1 1 p_re_lu_19_splitncnn_0 depthwise_conv2d_18 0=32 1=3 3=1 4=-233 5=1 6=288 7=32 11=3 13=1
+Convolution conv_2d_194 1 1 depthwise_conv2d_24 conv2d_30 0=32 1=1 3=1 4=0 5=1 6=1024 11=1 13=1
+Convolution conv_2d_197 1 1 depthwise_conv2d_18 conv2d_20 0=32 1=1 3=1 4=0 5=1 6=1024 11=1 13=1
+BinaryOp add_198 2 1 p_re_lu_27_splitncnn_1 conv2d_30 add_24 0=0
+BinaryOp add_199 2 1 p_re_lu_19_splitncnn_1 conv2d_20 add_18 0=0
+PReLU prelu_201 1 1 add_24 p_re_lu_28 0=32
+PReLU prelu_203 1 1 add_18 p_re_lu_20 0=32
+Convolution conv_2d_206 1 1 p_re_lu_28 conv2d_31 0=1 1=3 3=3 4=0 5=1 6=288 11=3 13=3
+Convolution conv_2d_209 1 1 p_re_lu_20 conv2d_21 0=1404 1=3 3=3 4=0 5=1 6=404352 11=3 13=3
+Reshape reshape_conv2d_21 1 1 conv2d_21 conv2d_21_flat 0=1404
+Reshape reshape_conv2d_31 1 1 conv2d_31 conv2d_31_flat 0=1
