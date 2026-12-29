@@ -10,7 +10,7 @@ source is not public.
 ## Install
 
 ```swift
-.package(url: "https://github.com/nyocha/nyocha-verify-swift", exact: "0.1.0-alpha01")
+.package(url: "https://github.com/nyocha/nyocha-verify-swift", exact: "0.1.0-alpha02")
 ```
 
 Use `exact:` — a `from:` requirement skips prereleases and resolves nothing
