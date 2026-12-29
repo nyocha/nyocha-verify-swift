@@ -42,8 +42,8 @@ let package = Package(
         // are compiled and merged at release time instead.
         .binaryTarget(
             name: "NyochaVerify",
-            url: "https://github.com/nyocha/nyocha-verify-swift/releases/download/0.1.0-alpha02/NyochaVerify.xcframework.zip",
-            checksum: "27b9761c2cf080c9ded26535c4e2574ae988e4c2c58aa192ed2632238e1c7fcb"
+            url: "https://github.com/nyocha/nyocha-verify-swift/releases/download/0.1.0-alpha03/NyochaVerify.xcframework.zip",
+            checksum: "9f271e58eb5981c4f1280e15599119b5ffc16cf9069c94f06ac69f6374760f9e"
         ),
 
         // Model weights, so adding the dependency is all an integrator does.
