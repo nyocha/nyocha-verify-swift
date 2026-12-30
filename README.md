@@ -10,7 +10,7 @@ source is not public.
 ## Install
 
 ```swift
-.package(url: "https://github.com/nyocha/nyocha-verify-swift", exact: "0.1.0-alpha01")
+.package(url: "https://github.com/nyocha/nyocha-verify-swift", exact: "0.1.0-alpha04")
 ```
 
 Use `exact:` — a `from:` requirement skips prereleases and resolves nothing
@@ -38,35 +38,31 @@ its own weights still takes precedence.
 ## Evaluating
 
 The SDK runs with **no licence key**, for every bundle id, and does not expire.
-That is the free tier rather than a trial clock. Every proof receipt it issues
-is stamped `sandbox`, and a production verifier refuses those — which is the
-boundary, and on iOS it is the only one.
+That is the free tier rather than a trial clock. Every capture receipt it
+issues is stamped `sandbox`.
 
-Android and web also draw a **TEST MODE — NOT FOR PRODUCTION** watermark over
-the preview. **iOS does not**, because this binding has no preview to draw on
-(below). Nothing on screen distinguishes an unlicensed iOS build from a
-licensed one, so check the receipt, not the UI.
+Android draws a **TEST MODE** watermark over the preview; iOS does not yet, so
+on iOS the receipt stamp is the only signal an unlicensed build gives.
 
-To ship to production you need a lease bound to your bundle id. That is an
-email, not a configuration step.
+To go to production, request access by email and we issue a licence bound to
+your bundle id:
+
+**nyochalens@gmail.com**
 
 ## Status
 
-**Pre-alpha**, and the iOS binding is the least finished of the five.
+**Pre-alpha.**
 
-- **There is no camera preview.** `start(config:delegate:)` opens the
-  `AVCaptureSession` internally and does not expose it, so there is no layer to
-  attach an `AVCaptureVideoPreviewLayer` to. You get a `FrameResult` per frame
-  and can render guidance and challenge state, but you cannot show the user
-  their own face. Android ships `NyochaVerifyView` for this; iOS has no
-  equivalent. If your flow needs a visible selfie view, this binding cannot
-  carry it yet.
+- **The camera preview is `NyochaPreviewView`** — oval, prompts, progress, a
+  direction chevron, retry and the result mark. It is less than Android's view:
+  no challenge sector arc, no spoken prompts, no fill light, no watermark.
+  `Nyocha.captureSession` is also exposed if you would rather drive your own
+  `AVCaptureVideoPreviewLayer`.
 - **No SwiftUI wrapper.** Wrap a `UIViewController` yourself.
 - **Licence verification is not implemented.** `installLicense` caches the
   token; the engine returns `NY_ERR_LICENSE_SIGNATURE` when it tries to verify
   one.
-- **The deepfake and injection half is not started.** `deepfakeScore` carries
-  blend-consistency statistics and never ends a session. The
+- **The deepfake and injection half is not started.** the deepfake signal reports but never ends a session. The
   presentation-attack path (print, screen replay, mask) is implemented and
   verified on hardware; that is the part that works.
 
