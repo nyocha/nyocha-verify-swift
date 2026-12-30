@@ -33,7 +33,7 @@ let package = Package(
         .library(name: "NyochaVerify", targets: ["NyochaVerify", "NyochaVerifyModels"])
     ],
     targets: [
-        // Everything -- engine, trimmed ncnn, the Objective-C++ frame feeder
+        // Everything -- the engine, its inference runtime, the frame feeder
         // and the Swift API -- merged into ONE xcframework.
         //
         // The private repository builds these as three separate targets, which
@@ -57,7 +57,7 @@ let package = Package(
         // the cost of the weights being resolvable by SwiftPM; they change
         // rarely. No engine source accompanies them.
         //
-        // `.copy` not `.process`: the engine opens these by path and ncnn mmaps
+        // `.copy` not `.process`: the engine opens these by path and memory-maps
         // the .bin directly. `.process` is free to flatten the directory and
         // re-encode what it recognises, which would break path resolution.
         .target(
